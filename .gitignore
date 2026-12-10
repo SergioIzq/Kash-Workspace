@@ -1,0 +1,13 @@
+# Grafo graphify unificado (artefacto local, se regenera con /comando:graph)
+/graphify-out/
+
+# Temporales de los wrappers
+commit_msg.txt
+pr-titulo.txt
+pr-cuerpo.md
+
+# Lock temporal de openspec archive
+openspec/changes/archive/.openspec-archive.lock
+
+# Configuración personal de Claude Code
+.claude/settings.local.json

@@ -1,0 +1,33 @@
+schema: spec-driven
+githubCopilot:
+  cloudAgent: true
+
+# Project context
+# Solo contexto de negocio del proyecto. Repos, ramas, build y alcance están en ../workspace.yaml.
+context: |
+  Kash: gestión económica personal/profesional. Registro y consulta de ingresos, gastos, traspasos entre cuentas, cuentas, formas de pago, categorías, conceptos, personas, clientes y proveedores; movimientos programados, inversiones, reglas de categorización, presupuestos por categoría, exportación a Excel y token personal de API. Web en https://kash.sergioizq.com.
+  Repo multi-repo de solo especificación: los repos de código, su stack y el alcance están en workspace.yaml. Specs por capacidad de negocio; lo exclusivo de un repo se marca con su id en mayúsculas ([<ID>]). Nunca usar el openspec/ de los repos de código.
+  Todo en español: nombres de capabilities y de changes (kebab-case en español, p. ej. presupuestos-categoria, exportacion-excel), specs, proposal, design y tasks. Las palabras clave del formato OpenSpec se mantienen tal cual (## ADDED Requirements, ### Requirement:, #### Scenario:, SHALL, WHEN, THEN).
+
+# Per-artifact rules
+rules:
+  proposal:
+    - Keep proposals to 500 words or fewer.
+    - Include explicit Scope and Non-goals sections.
+    - State which repos from workspace.yaml are affected, by id.
+  specs:
+    - If the change touches existing behavior that has no spec yet, describe it as ADDED with the resulting behavior.
+    - Write capability names, requirement titles, requirement text and scenarios in Spanish; keep only the OpenSpec keywords in English.
+  tasks:
+    - Group tasks by repo with "## N. <nombre> (<id>)" headings taken from workspace.yaml.
+    - Break work into small, independently verifiable tasks.
+    - Do not duplicate content already covered by the proposal or design.
+
+# Per-operation guidance
+operations:
+  apply:
+    guidance:
+      - Keep implementation guidance and verification summaries concise.
+  archive:
+    guidance:
+      - Keep archive guidance concise and summarize only the final outcome.

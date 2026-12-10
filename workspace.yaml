@@ -1,0 +1,74 @@
+# Datos del proyecto. ÚNICO fichero que cambia entre proyectos:
+# los comandos /comando:* lo leen y no contienen nada específico.
+
+cliente: Kash
+
+# main es producción: solo recibe la PR develop → main (merge commit), que despliega y crea el tag vX.Y.Z.
+ramas:
+  integracion: develop   # base de las ramas de trabajo y destino de las PRs
+  protegidas: [main, develop]
+
+# Seguimiento de funcionalidades. 1 change = 1 issue: el repo guarda el qué y el porqué; el issue, quién, cuándo y estado.
+# - tipo: github | azure-boards | ninguno. Referencia del change (<ref>): github -> <repo>#<n>; azure-boards -> AB#<n>.
+# - repo: (github) owner/nombre del repo donde viven los issues.
+# - etiquetas: (github) etiqueta de cada fase; deben existir en el repo, los commands no las crean.
+# - project: (github, opcional) Project v2 que refleja la fase en su campo Status; las opciones deben existir, los commands no las crean.
+seguimiento:
+  tipo: github
+  repo: SergioIzq/Kash-Workspace
+  etiquetas:
+    idea: idea
+    propuesta: propuesta
+    en_curso: en-curso
+  # (github, opcional) Issue Type nativo por tipo de change. Deben existir en el owner; los commands no los crean.
+  tipos:
+    feature: Feature
+    fix: Bug
+    refactor: Task
+    docs: Task
+    test: Task
+    chore: Task
+    release: Task
+  # (github, opcional) Project v2 donde cada cambio de fase mueve también el issue. estados: opción del campo Status por fase.
+  project:
+    owner: SergioIzq
+    numero: 6
+    estados:
+      idea: Idea
+      propuesta: Propuesta
+      en_curso: En curso
+      en_develop: En develop   # archive: todo fusionado en develop
+      hecho: Hecho             # la reconciliación: todo en main
+
+# Grafo graphify unificado (/comando:graph).
+# - excluir: prefijos de source_file que se quitan de cada grafo antes de fusionar.
+graphify:
+  excluir: [openspec/, .claude/, .opencode/, .github/]
+
+# Repos de código. Aquí son carpetas HERMANAS de este repo (../Kash-Backend y ../Kash-Frontend):
+# abre la sesión con un --add-dir por cada una.
+# - id: identificador corto; también es la marca [ID] en specs y la cabecera de tasks.md.
+# - build: comandos que se ejecutan desde la raíz del repo (opcional).
+# - revision_docs: regla de documentación que se revisa en los ficheros tocados antes del commit (opcional).
+# - grafo: propio | extraer | ninguno. Si se omite: propio si existe <ruta>/graphify-out/graph.json, extraer si no.
+repos:
+  - id: back
+    nombre: Backend
+    ruta: ../Kash-Backend
+    url: https://github.com/SergioIzq/Kash-Backend.git
+    stack: .NET 10 (DDD + Hexagonal + CQRS con MediatR, EF Core con Pomelo), MySQL; tests con xUnit
+    alcance: Toda la solución Kash/Kash.sln
+    build:
+      - dotnet build Kash/Kash.sln -v q -nologo
+
+  - id: front
+    nombre: Frontend
+    ruta: ../Kash-Frontend
+    url: https://github.com/SergioIzq/Kash-Frontend.git
+    stack: Angular 21 (standalone, NgRx Signals), PrimeNG 21 (Sakai), PWA con service worker
+    alcance: Toda la aplicación
+    build:
+      - npm run build
+
+# Lo que este flujo no toca. Si un change lo necesita, se trabaja con el flujo propio de ese repo.
+fuera_de_alcance: []
