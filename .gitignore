@@ -1,3 +1,7 @@
+# Kash-Backend y Kash-Frontend son repos git independientes dentro de esta carpeta: no se versionan aquí.
+Kash-Backend/
+Kash-Frontend/
+
 # Grafo graphify unificado (artefacto local, se regenera con /comando:graph)
 /graphify-out/
 
