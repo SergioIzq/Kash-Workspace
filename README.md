@@ -1,6 +1,6 @@
 # Kash-Workspace
 
-Workspace de OpenSpec de **Kash** (gestión económica personal/profesional): specs, diseño técnico, tareas y seguimiento — **no contiene código de aplicación**. El código vive en dos repos hermanos:
+Workspace de OpenSpec de **Kash** (gestión económica personal/profesional): specs, diseño técnico, tareas y seguimiento — **no contiene código de aplicación**. El código vive en dos repos independientes, clonados dentro de esta carpeta:
 
 - [Kash-Backend](https://github.com/SergioIzq/Kash-Backend) — API en .NET 10 (DDD + Hexagonal + CQRS)
 - [Kash-Frontend](https://github.com/SergioIzq/Kash-Frontend) — SPA/PWA en Angular
@@ -13,26 +13,22 @@ Un change es **uno solo** aunque toque los dos repos: un único `proposal`, `des
 
 ## Clonar el proyecto completo
 
-Los tres repos quedan como carpetas hermanas:
-
 ```bash
 git clone https://github.com/SergioIzq/Kash-Workspace.git
+cd Kash-Workspace
 git clone https://github.com/SergioIzq/Kash-Backend.git
 git clone https://github.com/SergioIzq/Kash-Frontend.git
 ```
 
-Una vez por máquina, genera los comandos `opsx` y las skills de OpenSpec (respeta el `config.yaml` existente):
+Quedan como tres repos independientes dentro de `Kash-Workspace/` (`.gitignore` excluye los dos de código). Si falta alguno, `/comando:explore` lo clona solo desde la `url` de `workspace.yaml`.
+
+Después, una vez por máquina, genera los comandos `opsx` y las skills de OpenSpec (respeta el `config.yaml` existente):
 
 ```bash
-cd Kash-Workspace
 openspec init --tools claude .
 ```
 
-Abre Claude Code en `Kash-Workspace` con los dos repos de código añadidos:
-
-```bash
-claude --add-dir ../Kash-Backend --add-dir ../Kash-Frontend
-```
+Abre Claude Code en esta carpeta. Como los dos repos de código están dentro, no hace falta `--add-dir`.
 
 ## Cómo se trabaja un change
 

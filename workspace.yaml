@@ -45,8 +45,7 @@ seguimiento:
 graphify:
   excluir: [openspec/, .claude/, .opencode/, .github/]
 
-# Repos de código. Aquí son carpetas HERMANAS de este repo (../Kash-Backend y ../Kash-Frontend):
-# abre la sesión con un --add-dir por cada una.
+# Repos de código. Aquí van DENTRO de este repo (Kash-Backend/ y Kash-Frontend/, ignorados en .gitignore).
 # - id: identificador corto; también es la marca [ID] en specs y la cabecera de tasks.md.
 # - build: comandos que se ejecutan desde la raíz del repo (opcional).
 # - revision_docs: regla de documentación que se revisa en los ficheros tocados antes del commit (opcional).
@@ -54,7 +53,7 @@ graphify:
 repos:
   - id: back
     nombre: Backend
-    ruta: ../Kash-Backend
+    ruta: Kash-Backend
     url: https://github.com/SergioIzq/Kash-Backend.git
     stack: .NET 10 (DDD + Hexagonal + CQRS con MediatR, EF Core con Pomelo), MySQL; tests con xUnit
     alcance: Toda la solución Kash/Kash.sln
@@ -63,7 +62,7 @@ repos:
 
   - id: front
     nombre: Frontend
-    ruta: ../Kash-Frontend
+    ruta: Kash-Frontend
     url: https://github.com/SergioIzq/Kash-Frontend.git
     stack: Angular 21 (standalone, NgRx Signals), PrimeNG 21 (Sakai), PWA con service worker
     alcance: Toda la aplicación
