@@ -6,7 +6,7 @@ Este repositorio contiene **solo especificación**: specs, changes y comandos Op
 
 Todo lo específico del cliente está en [`workspace.yaml`](workspace.yaml): nombre, ramas, repos de código (id, ruta, URL, stack, alcance, build, regla de documentación `revision_docs`, modo de `grafo`), exclusiones del grafo y lo que queda fuera de alcance. **Léelo antes de actuar.** Los comandos `/montrel:*` y este fichero son genéricos: nunca escribas en ellos datos de un cliente.
 
-Sesión de trabajo: abrir Claude Code en este repo con un `--add-dir <ruta>` por cada repo de `workspace.yaml`.
+Sesión de trabajo: abrir Claude Code en este repo. Los repos de código de `workspace.yaml` están dentro de él; solo un repo con `ruta` fuera de esta carpeta necesita `--add-dir <ruta>`.
 
 ## Dónde viven las specs
 
