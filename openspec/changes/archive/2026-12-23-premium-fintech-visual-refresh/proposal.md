@@ -22,9 +22,9 @@ Este cambio retoma el refresh visual con un alcance concreto: un sistema común 
 
 ### New Capabilities
 
-- `visual-design-system`: estados vacíos y de carga comunes a toda la app.
-- `data-management-ui`: atajos de teclado globales para crear y navegar, con su ayuda.
-- `financial-dashboard-ui`: dashboard con indicadores y paneles configurables.
+- `estados-vacios-y-carga`: estados vacíos y de carga comunes a toda la app.
+- `atajos-teclado`: atajos de teclado globales para crear y navegar, con su ayuda.
+- `dashboard-personalizable`: dashboard con indicadores y paneles configurables.
 
 ### Modified Capabilities
 
