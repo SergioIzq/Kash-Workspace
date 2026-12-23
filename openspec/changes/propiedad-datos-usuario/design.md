@@ -62,4 +62,4 @@ Las referencias se reconocen por nombre. Un test recorre las peticiones de Appli
 
 **Vuelta atrás:** desplegar la versión anterior. No hay cambios de datos.
 
-**Publicación:** los repos son públicos. La propuesta y el código se publican cuando se vaya a desplegar, para que el fallo no quede descrito mientras sigue abierto en producción.
+**Publicación:** el código se llevó a producción antes de publicar esta propuesta, para no describir el fallo mientras seguía abierto.

@@ -1,3 +1,5 @@
+Seguimiento: SergioIzq/Kash-Workspace#15
+
 ## Why
 
 La API no comprueba siempre de quién es un elemento. Un usuario autenticado que conozca el identificador de un elemento ajeno puede leerlo, modificarlo o borrarlo en la mayoría de entidades, y usar cuentas ajenas en sus movimientos, lo que cambia su saldo. Está confirmado con pruebas en local.
