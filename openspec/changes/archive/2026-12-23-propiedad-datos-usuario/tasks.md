@@ -21,3 +21,7 @@
 - [ ] 1.11 Escribir la consulta de solo lectura (`revision-datos.sql`) que busca referencias entre usuarios en todas las tablas del alcance, y probarla en MySQL local con un caso cruzado
 - [x] 1.12 Compilar la solución y pasar todos los tests
 - [ ] 1.13 Comprobar con la API en marcha sobre MySQL local y dos usuarios: lectura, edición y borrado cruzados, traspaso desde una cuenta ajena y ejecución de un programado con Hangfire
+
+### Al archivar (2026-12-23)
+
+Las tareas 1.11 y 1.13 no se completaron. La consulta de revisión se ejecutó en MySQL sin devolver filas, pero el caso cruzado solo se probó en SQLite. Los accesos cruzados por HTTP y la ejecución de un programado se probaron con SQLite y sin Hangfire. El uso normal se comprobó en producción.
