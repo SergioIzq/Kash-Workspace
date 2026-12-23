@@ -2,16 +2,19 @@ name: Versión
 
 # main es la rama de producción: cada push (la PR develop → main) crea el tag vX.Y.Z.
 # Este repo no despliega desde CI, así que el tag se crea directamente; en Kash-Backend y
-# Kash-Frontend el mismo paso va en ci.yml, tras un deploy correcto.
+# Kash-Frontend el mismo paso va en ci-cd.yml, tras publicar la imagen.
+# También se puede lanzar a mano desde main, por si el push no lo dispara.
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   tag:
+    if: github.ref == 'refs/heads/main'   # a mano se puede elegir otra rama
     runs-on: ubuntu-latest
     permissions:
       contents: write
