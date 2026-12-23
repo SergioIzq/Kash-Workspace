@@ -56,7 +56,7 @@ Las referencias se reconocen por nombre. Un test recorre las peticiones de Appli
 
 ## Migration Plan
 
-1. Ejecutar en producción la consulta de revisión, de solo lectura, y decidir qué hacer con las filas que salgan.
+1. Ejecutar en producción `revision-datos.sql`, de solo lectura, y decidir qué hacer con las filas que salgan.
 2. Desplegar `back`. No hay migración.
 3. Comprobar en producción, con el propio usuario, un alta, una edición y un borrado de gasto, y que el siguiente programado se ejecuta.
 
