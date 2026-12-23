@@ -20,6 +20,7 @@
 - [x] 1.10 Crear `app-atajos` (montado en el layout): `?`, `N`, `I`, `O` y secuencias `G` + tecla, con las exclusiones de campos, modificadores y diálogos abiertos
 - [x] 1.11 Interpretar `?nuevo=1` en Gastos e Ingresos para abrir el alta
 - [x] 1.12 Enlazar la ayuda de atajos desde el Centro de Ayuda
+- [x] 1.18 Impedir que la `N` de Gastos, Ingresos y Traspasos abra el alta con un diálogo o panel abierto (ayuda, confirmaciones), con la misma comprobación que los atajos globales
 
 ### Dashboard personalizable
 
@@ -30,4 +31,4 @@
 ### Verificación
 
 - [x] 1.16 `ng build` sin errores y tests unitarios en verde
-- [ ] 1.17 Revisión manual en el navegador con datos reales (escritorio, móvil, modo oscuro): estados vacíos, skeletons, atajos y personalización del dashboard
+- [x] 1.17 Revisión manual en el navegador con datos reales (escritorio, móvil, modo oscuro): estados vacíos, skeletons, atajos y personalización del dashboard
